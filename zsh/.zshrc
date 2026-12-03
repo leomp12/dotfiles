@@ -47,6 +47,10 @@ nvm() {
 # Claude Code fullscreen renderer on the local desktop only (not over SSH or inside tmux)
 [[ -z "$SSH_CONNECTION" && -z "$TMUX" ]] && export CLAUDE_CODE_NO_FLICKER=1
 
+# Dentro do herdr os CLIs não detectam suporte a OSC 8; força links clicáveis (Ctrl+clique).
+# O Ctrl+clique em file:// é tratado pelo plugin herdr/.config/herdr/plugins/open-file.
+[[ "$TERM_PROGRAM" == herdr ]] && export FORCE_HYPERLINK=1
+
 # Multiple Claude Code accounts/config with .clauderc
 claude() {
   local config_file=".clauderc"

@@ -1,0 +1,22 @@
+# Ctrl+clique em link file:// (ex.: caminhos que o Claude Code mostra com FORCE_HYPERLINK=1) abre o arquivo:
+#   imagem → imv · pasta → yazi · texto/código → GNOME Text Editor, todos flutuando (bin/float-exec).
+# Sem handler o herdr ignora links file:// (só abre http/https).
+# Qualquer programa num pane pode emitir um link, então o script nunca usa xdg-open nem executa o alvo:
+# tipos fora dessa lista só geram notificação.
+id = "leo.open-file"
+name = "Open file"
+version = "0.2.0"
+min_herdr_version = "0.9.0"
+description = "Ctrl+clique em file:// abre imagem no imv, pasta no yazi e texto no editor"
+platforms = ["linux"]
+
+[[actions]]
+id = "open"
+title = "Abrir arquivo local"
+command = ["./open-file.sh"]
+
+[[link_handlers]]
+id = "local-file"
+title = "Abrir arquivo local"
+pattern = "^file://"
+action = "open"
