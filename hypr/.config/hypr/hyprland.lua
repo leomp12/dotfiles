@@ -60,7 +60,8 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("waybar")
     hl.exec_cmd("dunst")
     hl.exec_cmd("udiskie --automount --notify")
-    hl.exec_cmd("systemctl --user start vicinae") -- launcher (SUPER+SPACE); o service reinicia sozinho se cair
+    -- import antes do start: apps abertos pelo Vicinae herdam o env do systemd; sem XDG_SESSION_TYPE o Firefox não usa o portal e não compartilha a tela
+    hl.exec_cmd("systemctl --user import-environment XDG_SESSION_TYPE && systemctl --user start vicinae") -- launcher (SUPER+SPACE); o service reinicia sozinho se cair
     hl.exec_cmd("hypridle") -- lock após 30 min sem input (hypridle.conf)
     hl.exec_cmd(os.getenv("HOME") .. "/.bin/ssh-unlock </dev/null") -- pede a passphrase num kitty se o agent estiver vazio (aparece ao desbloquear); </dev/null: senão herda o tty1 e o ssh-add espera lá, invisível
 end)
