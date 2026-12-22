@@ -202,8 +202,9 @@ hl.window_rule({
 
 -- Navegador dividindo o workspace com uma outra janela (geralmente terminal): o navegador fica com
 -- 1300px de página (com o zoom padrão de 120% do Firefox, 1560px de janela) em vez de 50/50. Ajusta quando uma janela abre ou fecha; um resize manual depois
--- disso fica como está.
+-- disso fica como está. Firefox ao lado do Chromium: o Firefox tem prioridade; dois iguais ficam 50/50.
 local browserClass = { firefox = true, chromium = true }
+local browserPriority = { firefox = 2, chromium = 1 } -- quem fica com browserWidth; o resto vale 0
 local browserWidth = math.floor(1300 * 1.2) -- largura da página × zoom padrão do navegador
 
 local function balanceBrowserSplit(wsId)
@@ -217,8 +218,9 @@ local function balanceBrowserSplit(wsId)
     if left.at.x == right.at.x then return end -- um em cima do outro: deixa
     -- sempre redimensiona a janela da esquerda: no 0.56, resize exato na da direita sai invertido
     local leftWidth
-    if browserClass[left.class] and not browserClass[right.class] then leftWidth = browserWidth
-    elseif browserClass[right.class] and not browserClass[left.class] then leftWidth = left.size.x + right.size.x - browserWidth
+    local leftPriority, rightPriority = browserPriority[left.class] or 0, browserPriority[right.class] or 0
+    if leftPriority > rightPriority then leftWidth = browserWidth
+    elseif rightPriority > leftPriority then leftWidth = left.size.x + right.size.x - browserWidth
     else return end
     if left.size.x == leftWidth then return end
     -- resize de janela tiled ajusta a divisão do dwindle; não depende de qual janela está em foco
