@@ -46,3 +46,7 @@ type = "shell"
 description = "split com Claude Code"
 # mesmo caminho do Super+A (nome de agente, espera o prompt, avisa erro por notify-send)
 command = '"$HOME/.bin/herdr-open" --split "${HERDR_ACTIVE_PANE_CWD:-$HOME}"'
+
+# sons de mudança de estado dos agentes: muito agente, som demais no headset
+[ui.sound]
+enabled = false
